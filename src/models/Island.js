@@ -22,10 +22,13 @@ export class Island {
     processUpgrade(enterprise, tierData, marketPrices) {
         if (!enterprise.isUpgrading) return { status: 'idle' };
         
-        // Остров помечается как занятый стройкой на этот ход
-        this.isBusyBuilding = true;
+        // Защита от кривых данных в конфиге
+        if (!tierData || !tierData.stages) {
+            console.error("Ошибка: Данные о стоимости этапа для тира", enterprise.tier, "не найдены!");
+            return { status: 'error_config' };
+        }
 
-        // 1. Проверяем ресурсы этапа
+        this.isBusyBuilding = true;
         const stageReq = tierData.stages;
         const laborPrice = marketPrices['Рабочие'] || 1;
         const laborCost = stageReq.labor * laborPrice;

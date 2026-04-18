@@ -45,7 +45,7 @@ export class DataLoader {
                 continue;
             }
 
-            if (line.startsWith('Этап:')) {
+            if (line.trim().startsWith('Этап:')) {
                 const parts = line.replace('Этап:', '').split(',');
                 const stageData = { resources: [], labor: 0 };
                 
@@ -61,7 +61,9 @@ export class DataLoader {
                         }
                     }
                 });
-                data.tiers[currentTier].stages = stageData;
+                if (currentTier && data.tiers[currentTier]) {
+                    data.tiers[currentTier].stages = stageData;
+                }
                 continue;
             }
 
