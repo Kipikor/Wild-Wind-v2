@@ -122,8 +122,8 @@ class GameApp {
         // Обновление фонда
         const fundText = document.getElementById('fact-fund-text');
         const fundBar = document.getElementById('fact-fund-bar');
-        fundText.textContent = `${Math.floor(this.factory.fund).toLocaleString()} / ${this.factory.maxFund.toLocaleString()}`;
-        const percent = (this.factory.fund / this.factory.maxFund) * 100;
+        fundText.textContent = `${Math.floor(this.factory.fund).toLocaleString()} / ${this.factory.baseFund.toLocaleString()}`;
+        const percent = (this.factory.fund / this.factory.baseFund) * 100;
         fundBar.style.width = `${percent}%`;
 
         document.getElementById('fact-balance').textContent = this.factory.lastBalance.toFixed(2);
