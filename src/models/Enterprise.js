@@ -1,21 +1,29 @@
 /**
  * Класс Предприятия (Завода) 
- * Строго по финальным уточнениям ТЗ
+ * Поддержка уровней и модернизации
  */
 export class Enterprise {
-    constructor(id, name, recipe) {
+    constructor(id, name, recipe, tier = 'базовое') {
         this.id = id;
         this.name = name;
         this.recipe = recipe; 
+        this.tier = tier; // базовое, продвинутое, высшее
         
         this.baseFund = 5000;
         this.fund = this.baseFund;
+        
+        this.level = 1;
         this.pace = 1;
-        this.maxPace = 5;
+        this.maxPace = 5; // Базово 5
         this.isActive = true;
         
         this.lastBalance = 0;
         this.theoreticalPositiveDays = 0;
+
+        // Состояние строительства/улучшения
+        this.isUpgrading = false;
+        this.upgradeStagesDone = 0;
+        this.upgradeStagesTotal = 0;
     }
 
     tick(marketPrices) {
@@ -26,11 +34,9 @@ export class Enterprise {
 
         if (this.isActive) {
             if (dayBalance >= 0) {
-                // При положительном балансе проверки на банкротство НЕТ
                 this.fund += dayBalance;
                 this.lastBalance = dayBalance;
 
-                // Излишки передаем острову
                 let dividends = 0;
                 if (this.fund > this.baseFund) {
                     dividends = this.fund - this.baseFund;
@@ -40,7 +46,6 @@ export class Enterprise {
                 this.updatePace(dayBalance);
                 return { produced: true, balance: dayBalance, dividends };
             } else {
-                // Проверка на банкротство проходит ТОЛЬКО при отрицательном балансе
                 const absLoss = Math.abs(dayBalance);
                 if (this.fund >= absLoss) {
                     this.fund -= absLoss;
@@ -48,7 +53,6 @@ export class Enterprise {
                     this.updatePace(dayBalance);
                     return { produced: true, balance: dayBalance };
                 } else {
-                    // Фондов недостаточно чтобы оплатить убыток - банкрот
                     this.isActive = false;
                     this.pace = 0;
                     this.fund = 0; 
@@ -57,7 +61,6 @@ export class Enterprise {
                 }
             }
         } else {
-            // Простой: теоретический расчет
             this.lastBalance = dayBalance;
             if (dayBalance > 0) {
                 this.theoreticalPositiveDays++;
@@ -72,6 +75,29 @@ export class Enterprise {
             }
             return { produced: false, balance: dayBalance, status: 'IDLE' };
         }
+    }
+
+    // Запуск процесса улучшения
+    startUpgrade() {
+        if (this.isUpgrading) return false;
+        this.isUpgrading = true;
+        this.upgradeStagesDone = 0;
+        // ТЗ: "расходуются этапы строительства в размере 10 + текущий уровень"
+        this.upgradeStagesTotal = 10 + this.level;
+        return true;
+    }
+
+    // Завершение этапа
+    applyUpgradeStep() {
+        this.upgradeStagesDone++;
+        if (this.upgradeStagesDone >= this.upgradeStagesTotal) {
+            this.level++;
+            this.maxPace += 3; // ТЗ: "увеличивает максимальный темп производства на 3"
+            this.isUpgrading = false;
+            this.upgradeStagesDone = 0;
+            return true; // Улучшение завершено
+        }
+        return false;
     }
 
     updatePace(balance) {

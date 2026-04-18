@@ -19,6 +19,7 @@ export class DataLoader {
         const data = {
             resources: [],
             productions: [],
+            tiers: { base: null, advanced: null, expert: null },
             populationsData: {
                 'РАБОЧИЕ': [],
                 'ТЕХНИКИ': [],
@@ -28,10 +29,42 @@ export class DataLoader {
 
         let currentSection = 'resources';
         let currentPop = null;
+        let currentTier = null;
 
         for (const line of lines) {
             // Определение секций
-            if (line.includes('Производства')) { currentSection = 'productions'; continue; }
+            if (line.startsWith('Производства')) {
+                const tierName = line.toLowerCase().includes('базовые') ? 'base' : 
+                                 line.toLowerCase().includes('продвинутые') ? 'advanced' : 'expert';
+                currentTier = tierName;
+                data.tiers[tierName] = { 
+                    name: line.trim(),
+                    stages: null 
+                };
+                currentSection = 'productions';
+                continue;
+            }
+
+            if (line.startsWith('Этап:')) {
+                const parts = line.replace('Этап:', '').split(',');
+                const stageData = { resources: [], labor: 0 };
+                
+                parts.forEach(p => {
+                    const match = p.trim().match(/(\d+\.?\d*)\s+(.+)/);
+                    if (match) {
+                        const amount = parseFloat(match[1]);
+                        const name = match[2].trim().toLowerCase();
+                        if (name.includes('рабочих')) {
+                            stageData.labor = amount;
+                        } else {
+                            stageData.resources.push({ resource: match[2].trim(), amount });
+                        }
+                    }
+                });
+                data.tiers[currentTier].stages = stageData;
+                continue;
+            }
+
             if (line.includes('[РАБОЧИЕ]')) { currentPop = 'РАБОЧИЕ'; currentSection = 'consumption'; continue; }
             if (line.includes('[ТЕХНИКИ]')) { currentPop = 'ТЕХНИКИ'; currentSection = 'consumption'; continue; }
             if (line.includes('[ИНЖЕНЕРЫ]')) { currentPop = 'ИНЖЕНЕРЫ'; currentSection = 'consumption'; continue; }

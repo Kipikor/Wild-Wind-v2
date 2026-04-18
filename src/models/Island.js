@@ -1,34 +1,66 @@
 /**
- * Модель Острова. Центральная сущность игрового мира.
+ * Класс Острова
+ * Управляет складами, казной и строительством
  */
-import { Population } from './Population.js';
-
 export class Island {
     constructor(id, name) {
         this.id = id;
         this.name = name;
-        this.warehouse = {}; // { 'Зерно': 100, 'Металл': 50 }
-        this.populations = []; // Массив объектов Population
-        this.productions = []; // Работающие предприятия
+        this.money = 20000;
+        this.warehouse = new Map();
+        
+        // Глобальный статус стройки на острове
+        this.isBusyBuilding = false;
 
-        this.money = 0; // Личный бюджет острова (если нужно)
+        this.warehouse.set('Дерево', 500);
+        this.warehouse.set('Инструменты', 100);
+        this.warehouse.set('Металл', 50);
+        this.warehouse.set('Механизмы', 10);
     }
 
-    addResource(resourceName, amount) {
-        if (!this.warehouse[resourceName]) this.warehouse[resourceName] = 0;
-        this.warehouse[resourceName] += amount;
+    // Метод процесса строительства/улучшения
+    processUpgrade(enterprise, tierData, marketPrices) {
+        if (!enterprise.isUpgrading) return { status: 'idle' };
+        
+        // Остров помечается как занятый стройкой на этот ход
+        this.isBusyBuilding = true;
+
+        // 1. Проверяем ресурсы этапа
+        const stageReq = tierData.stages;
+        const laborPrice = marketPrices['Рабочие'] || 1;
+        const laborCost = stageReq.labor * laborPrice;
+        
+        // Проверка денег
+        if (this.money < laborCost) return { status: 'waiting_money' };
+
+        // Проверка ресурсов на складе
+        for (const res of stageReq.resources) {
+            const stock = this.warehouse.get(res.resource) || 0;
+            if (stock < res.amount) return { status: 'waiting_resources', missing: res.resource };
+        }
+
+        // 2. Если всего хватает - списываем
+        this.money -= laborCost;
+        for (const res of stageReq.resources) {
+            const stock = this.warehouse.get(res.resource);
+            this.warehouse.set(res.resource, stock - res.amount);
+        }
+
+        // 3. Продвигаем этап в предприятии
+        const finished = enterprise.applyUpgradeStep();
+        return { 
+            status: finished ? 'finished' : 'in_progress', 
+            progress: enterprise.upgradeStagesDone,
+            total: enterprise.upgradeStagesTotal
+        };
     }
 
-    getResourceCount(resourceName) {
-        return this.warehouse[resourceName] || 0;
+    addResource(name, amount) {
+        const current = this.warehouse.get(name) || 0;
+        this.warehouse.set(name, current + amount);
     }
 
-    // Один шаг времени для острова
-    tick() {
-        // 1. Потребление
-        this.populations.forEach(pop => pop.consume(this.warehouse));
-
-        // 2. Производство
-        this.productions.forEach(prod => prod.work(this));
+    setResource(name, amount) {
+        this.warehouse.set(name, amount);
     }
 }

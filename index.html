@@ -67,20 +67,39 @@
                         <h3>Состояние Завода</h3>
                         <div id="factory-info" class="factory-details">
                             <div class="info-row"><span>Статус:</span> <span id="fact-active">Да</span></div>
-                            <div class="info-row"><span>Темп:</span> <span id="fact-pace">1</span> / 5</div>
+                            <div class="info-row"><span>Прогресс:</span> <span id="fact-level">Lvl 1</span> (Max: <span id="fact-max-pace">5</span>)</div>
+                            <div class="info-row"><span>Темп:</span> <span id="fact-pace">1</span></div>
                             <div class="info-row fund-container" style="flex-direction: column; align-items: stretch; gap: 5px;">
                                 <div style="display: flex; justify-content: space-between;">
                                     <span>Фонд:</span> 
-                                    <span id="fact-fund-text">5000 / 10000</span>
+                                    <span id="fact-fund-text">5000 / 5000</span>
                                 </div>
                                 <div class="progress-bg">
                                     <div id="fact-fund-bar" class="progress-fill" style="width: 50%;"></div>
                                 </div>
                             </div>
-                            <div class="info-row"><span>Баланс (сут):</span> <span id="fact-balance">0</span></div>
+                            <div id="build-status" style="margin-top: 10px; display: none;">
+                                <div style="font-size: 0.8rem; color: var(--accent-gold); margin-bottom: 5px;">СТРОЙКА: <span id="build-percent">0</span>%</div>
+                                <div class="progress-bg"><div id="build-progress-bar" class="progress-fill" style="width: 0%; background: #2196F3;"></div></div>
+                            </div>
+                            <div class="info-row" style="margin-top: 10px;"><span>Баланс (сут):</span> <span id="fact-balance">0</span></div>
+                            <button id="btn-upgrade" class="nav-btn" style="margin-top: 15px; width: 100%; border: 1px solid var(--accent-gold);">Улучшить (+3 макс. темп)</button>
                         </div>
                     </div>
+                </div>
 
+                <div class="test-bench-grid" style="margin-top: 2rem;">
+                    <!-- Склад Острова -->
+                    <div class="card glass">
+                        <h3>Склад Острова (Ручной ввод)</h3>
+                        <div class="control-group">
+                            <label>Казна (💰): <input type="number" id="isl-money" value="20000"></label>
+                            <label>Дерево: <input type="number" id="isl-wood" value="500"></label>
+                            <label>Инструменты: <input type="number" id="isl-tools" value="100"></label>
+                            <label>Металл: <input type="number" id="isl-metal" value="50"></label>
+                        </div>
+                    </div>
+                    
                     <!-- Детализация рецепта -->
                     <div class="card glass" id="recipe-details">
                         <h3>Экономика производства</h3>
