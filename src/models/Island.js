@@ -10,7 +10,7 @@ export class Island {
         this.warehouse = {}; // { 'Зерно': 100, 'Металл': 50 }
         this.populations = []; // Массив объектов Population
         this.productions = []; // Работающие предприятия
-        
+
         this.money = 0; // Личный бюджет острова (если нужно)
     }
 
@@ -27,7 +27,7 @@ export class Island {
     tick() {
         // 1. Потребление
         this.populations.forEach(pop => pop.consume(this.warehouse));
-        
+
         // 2. Производство
         this.productions.forEach(prod => prod.work(this));
     }
