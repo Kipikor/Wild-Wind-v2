@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wild Wind v2 - Steampunk Economic Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Глобальный фон с частицами или облаками -->
+        <div class="sky-background">
+            <div class="clouds"></div>
+        </div>
+
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-icon">⚙️</span>
+                <h1>WILD WIND <small>v2</small></h1>
+            </div>
+            <div class="global-stats">
+                <div class="stat-item" id="global-money" title="Золотой запас">
+                    <span class="icon">💰</span>
+                    <span class="value">1,500</span>
+                </div>
+                <div class="stat-item" id="global-population" title="Общее население">
+                    <span class="icon">👥</span>
+                    <span class="value">0</span>
+                </div>
+                <div class="stat-item" id="game-date">
+                    <span class="value">День 1, Весна</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-container">
+            <!-- Сайдбар с навигацией -->
+            <nav class="side-nav">
+                <button class="nav-btn active" data-view="overview">
+                    <span class="icon">🗺️</span> Острова
+                </button>
+                <button class="nav-btn" data-view="market">
+                    <span class="icon">⚖️</span> Рынок
+                </button>
+                <button class="nav-btn" data-view="production">
+                    <span class="icon">🏭</span> Производство
+                </button>
+                <button class="nav-btn" data-view="logistics">
+                    <span class="icon">🚢</span> Логистика
+                </button>
+            </nav>
+
+            <!-- Основной контент -->
+            <section class="content-area" id="main-view">
+                <div class="view-header">
+                    <h2 id="view-title">Небесная Гавань</h2>
+                    <p class="view-description">Центральный узел вашей цивилизации в облаках.</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card glass" id="island-list">
+                        <h3>Ваши Острова</h3>
+                        <div class="list-placeholder">Загрузка данных...</div>
+                    </div>
+                    
+                    <div class="card glass" id="resource-summary">
+                        <h3>Склады и Ресурсы</h3>
+                        <div class="resource-grid" id="res-grid-compact">
+                            <!-- Сюда будут инжектиться ресурсы из Resourse.txt -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bottom-bar">
+            <div class="simulation-controls">
+                <button id="btn-pause" class="ctrl-btn">⏸</button>
+                <button id="btn-play" class="ctrl-btn active">▶</button>
+                <button id="btn-fast" class="ctrl-btn">⏩</button>
+            </div>
+            <div class="system-logs" id="logs">
+                <div class="log-entry">Система инициализирована. Ожидание данных...</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Загрузка модулей -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

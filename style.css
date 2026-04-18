@@ -1,0 +1,288 @@
+:root {
+    /* Color Palette - Steampunk Premium */
+    --bg-dark: #0a0e14;
+    --bg-card: rgba(20, 26, 35, 0.7);
+    --accent-bronze: #cd7f32;
+    --accent-gold: #ffd700;
+    --text-main: #e0e0e0;
+    --text-dim: #a0a0a0;
+    --border-glass: rgba(205, 127, 50, 0.3);
+    --shadow-glow: 0 0 20px rgba(205, 127, 50, 0.15);
+    
+    /* Fonts */
+    --font-ui: 'Outfit', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    overflow: hidden; /* Simulation usually has a fixed viewport */
+    height: 100vh;
+}
+
+/* Background Atmosphere */
+.sky-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, #1a2a3a 0%, #0a0e14 100%);
+}
+
+.clouds {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stitched-wool.png'); /* Subtle texture */
+    opacity: 0.05;
+    animation: drift 100s linear infinite;
+}
+
+@keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+}
+
+.logo h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+}
+
+.logo small {
+    font-size: 0.8rem;
+    color: var(--accent-bronze);
+    vertical-align: super;
+}
+
+.global-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item .icon {
+    font-size: 1.2rem;
+}
+
+.stat-item .value {
+    font-weight: 600;
+    color: var(--accent-gold);
+}
+
+/* Main Layout */
+.game-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.side-nav {
+    width: 80px;
+    background: rgba(0, 0, 0, 0.2);
+    border-right: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2rem;
+    gap: 1.5rem;
+}
+
+.nav-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.6rem;
+    gap: 4px;
+}
+
+.nav-btn .icon {
+    font-size: 1.5rem;
+}
+
+.nav-btn:hover {
+    color: var(--accent-gold);
+    border-color: var(--accent-bronze);
+    background: rgba(205, 127, 50, 0.1);
+}
+
+.nav-btn.active {
+    color: var(--accent-gold);
+    background: rgba(205, 127, 50, 0.15);
+    border-color: var(--accent-gold);
+    box-shadow: var(--shadow-glow);
+}
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.view-header {
+    margin-bottom: 2rem;
+}
+
+.view-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-gold);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.view-description {
+    color: var(--text-dim);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+/* Cards */
+.card {
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-glass);
+    transition: transform 0.3s ease;
+}
+
+.card.glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+    font-family: var(--font-heading);
+    color: var(--accent-bronze);
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(205, 127, 50, 0.2);
+    padding-bottom: 0.5rem;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Resource Grid */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+}
+
+.res-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+/* Footer & Simulation Controls */
+.bottom-bar {
+    height: 60px;
+    background: rgba(0, 0, 0, 0.6);
+    border-top: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    justify-content: space-between;
+}
+
+.simulation-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.ctrl-btn {
+    background: transparent;
+    border: 1px solid var(--border-glass);
+    color: var(--text-dim);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.ctrl-btn:hover, .ctrl-btn.active {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background: rgba(205, 127, 50, 0.1);
+}
+
+.system-logs {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    color: #4CAF50;
+    max-width: 400px;
+}
+
+.log-entry {
+    opacity: 0.8;
+}
+
+/* Utility */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent-bronze);
+    border-radius: 4px;
+}
